@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20/10 - Lời chúc A6 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fff7fb, #ffe9f3);
+  overflow: hidden;
+  height: 100vh;
+  color: #4b2b3b;
+}
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255,100,150,0.15);
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  transition: opacity 1s ease;
+}
+h1 {
+  color: #ff3b8d;
+  font-size: 24px;
+  font-weight: 900;
+}
+.btn {
+  background: linear-gradient(90deg,#ff6fb8,#ff3c90);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn.back {
+  background: #a8a8a8;
+}
+input {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #ffd4e4;
+  text-align: center;
+  width: 80%;
+  max-width: 300px;
+  margin-top: 15px;
+  font-size: 16px;
+}
+#page2 {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 30px rgba(255,100,150,0.25);
+}
+.name {
+  margin-top: 12px;
+  font-weight: 800;
+  color: #ff3b8d;
+  font-size: 20px;
+}
+.chat-box {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  height: 360px;
+  overflow-y: auto;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInMsg 0.4s forwards;
+}
+@keyframes fadeInMsg {
+  to { opacity: 1; transform: translateY(0); }
+}
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  object-fit: cover; border: 2px solid #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.bubble {
+  background: #ffe9f3;
+  color: #c53065;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: 0 6px 12px rgba(255,100,150,0.08);
+  position: relative;
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 8px solid #ffe9f3;
+}
+.typing {
+  font-style: italic;
+  color: #aaa;
+}
+footer {
+  margin-top: 10px;
+  color: #9a6b7e;
+  font-weight: bold;
+}
+.float {
+  position: fixed;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="page1" class="center">
+  <div class="card">
+    <h1>🌸 Lớp 12A6 - 20/10 Tuyệt Vời 🌸</h1>
+    <p>Nhập tên bạn nữ để nhận lời chúc từ các bạn nam 💖</p>
+    <input id="girlName" type="text" placeholder="Nhập tên bạn nữ...">
+    <br>
+    <button class="btn" onclick="startBlessing()">Bắt đầu</button>
+  </div>
+</div>
+
+<div id="page2" class="center">
+  <div class="card">
+    <img id="girlImg" class="photo" src="">
+    <div class="name" id="girlDisplay">Tên bạn nữ</div>
+    <div class="chat-box" id="chatBox"></div>
+    <footer>
+      <button class="btn back" onclick="goBack()">Quay lại</button>
+      <p>💐 Chúc các bạn nữ 20/10 thật rạng rỡ 💐</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+const GIRLS = [
+  { name: "Bùi Ngọc Quỳnh Anh", image: "https://i.ibb.co/1tB17p3Z/22-min.jpg" },
+  { name: "Lê Nguyễn Hoàng Anh", image: "https://i.ibb.co/DHD4ggyJ/20-min.jpg" },
+  { name: "Nguyễn Cao Thuỳ Dung", image: "https://i.ibb.co/HT0T1dwG/15-min.jpg" },
+  { name: "Nguyễn Ngọc Mai Đào", image: "https://i.ibb.co/DPZYLzJx/7-min.jpg" },
+  { name: "Huỳnh Ngọc Hà", image: "https://i.ibb.co/RTQgqrSQ/17-min.jpg" },
+  { name: "Nguyễn Ngọc Việt Hà", image: "https://i.ibb.co/608TWn0n/16-min.jpg" },
+  { name: "Trần Thanh Hiền", image: "https://i.ibb.co/231VGwTC/14-min.jpg" },
+  { name: "Võ Nguyễn Tài Duyên", image: "https://i.ibb.co/6RHs6QJ4/18-min.jpg" },
+  { name: "Lê Thị Phương Linh", image: "https://i.ibb.co/zhVWTWny/3-min.jpg" },
+  { name: "Nguyễn Ngọc Linh", image: "https://i.ibb.co/nq508H9K/21-min.jpg" },
+  { name: "Trần Thị Mai Linh", image: "https://i.ibb.co/bj4jkgdx/19-min.jpg" },
+  { name: "Lê Uyên Ly", image: "https://i.ibb.co/2xDZpbY/6-min.jpg" },
+  { name: "Võ Hà My", image: "https://i.ibb.co/k65hpBgs/13-min.jpg" },
+  { name: "Hoàng Khánh Ngọc", image: "https://i.ibb.co/1YL3GqnY/8-min.jpg" },
+  { name: "Lê Ngọc Nhi", image: "https://i.ibb.co/HTW2dRsf/1-min.jpg" },
+  { name: "Nguyễn Lê Trúc Quỳnh", image: "https://i.ibb.co/rX69vdD/5-min.jpg" },
+  { name: "Trần Ngọc Uyên Thy", image: "https://i.ibb.co/SDkk14VR/9-min.jpg" },
+  { name: "Phạm Di Cát Tiên", image: "https://i.ibb.co/Qj9hr2dB/2-min.jpg" },
+  { name: "Nguyễn Huỳnh Minh Trang", image: "https://i.ibb.co/HLBX5THV/10-min.jpg" },
+  { name: "Hoàng Tường Vi", image: "https://i.ibb.co/dwkjGdF8/12-min.jpg" },
+  { name: "Nguyễn Bội Viên", image: "https://i.ibb.co/fJ8c0GP/11-min.jpg" },
+  { name: "Châu Như Ý", image: "https://i.ibb.co/d4JmCQkm/4-min.jpg" }
+];
+
+  const MALES = [
+    { name: "Lê Nhật Cường", avatar: "https://i.ibb.co/0j8vzCLh/C-ng-min.jpg", msg: ["Chúc bạn luôn xinh đẹp và học giỏi!", "20/10 vui vẻ nhé bạn!"] },
+    { name: "Trần Hoàng Đạt", avatar: "https://i.ibb.co/0RQrJzVF/t-min.jpg", msg: ["Mong bạn ngày càng rạng rỡ!", "Chúc bạn luôn vui tươi và thành công!"] },
+    { name: "Lê Dũng Nhựt Đông", avatar: "https://i.ibb.co/BHzr5785/ng-min.jpg", msg: ["Ngày 20/10 thật ý nghĩa nhé!", "Cười nhiều lên nha!"] },
+    { name: "Trần Hoàng Minh Đức", avatar: "https://i.ibb.co/3901NsMM/c-min.jpg", msg: ["Chúc bạn luôn hạnh phúc và yêu đời!"] },
+    { name: "Nguyễn Dương Huy Hoàng", avatar: "https://i.ibb.co/MxnCDjqc/Huy-Hoang-min.jpg", msg: ["Luôn học tốt và đạt được ước mơ!", "Chúc bạn mọi điều tốt lành!"] },
+    { name: "Nguyễn Minh Hoàng", avatar: "https://i.ibb.co/jPpqWbTT/Nguy-n-Minh-Ho-ng-min.jpg", msg: ["Chúc bạn nhận được thật nhiều yêu thương!", "Mỗi ngày đều là 20/10 với bạn!"] },
+    { name: "Nguyễn Phi Hùng", avatar: "https://i.ibb.co/zTdzmmfQ/H-ng-min.png", msg: ["Chúc bạn có một ngày đặc biệt ý nghĩa!", "Bạn thật tuyệt vời!"] },
+    { name: "Đặng Hoàng Thái Huy", avatar: "https://i.ibb.co/1GyXTx0B/Thai-Huy-min.jpg", msg: ["Chúc bạn luôn là chính mình và rực rỡ!", "Hãy tận hưởng ngày hôm nay một cách đặc biệt!"] },
+    { name: "Phạm Gia Huy", avatar: "https://i.ibb.co/C3YbNX5S/Gia-Huy-min.jpg", msg: ["Luôn xinh và học giỏi nha!", "Chúc bạn ngày càng tỏa sáng!"] },
+    { name: "Phạm Quang Huy", avatar: "https://i.ibb.co/ycpbF8NX/Q-Huy-min.jpg", msg: ["Cười nhiều và không stress nhé!", "Chúc bạn một ngày rạng ngời!"] },
+    { name: "Nguyễn Hoàng Long", avatar: "https://i.ibb.co/0j52WFCM/Long-min.jpg", msg: ["Chúc bạn một ngày tuyệt vời!", "May mắn và thành công luôn bên bạn!"] },
+    { name: "Đồng Minh Phát", avatar: "https://i.ibb.co/Q7qtvxjX/Ph-t-min.jpg", msg: ["Mong bạn nhận được thật nhiều hoa!", "Chúc bạn niềm vui nhân đôi!"] },
+    { name: "Huỳnh Lê Bảo Phúc", avatar: "https://i.ibb.co/tPvHJGNG/ph-c-min.jpg", msg: ["Chúc bạn luôn xinh như hoa!", "Hạnh phúc và thành công sẽ đến với bạn!"] },
+    { name: "Trần Liên Tú Quân", avatar: "https://i.ibb.co/zVJYFP4w/442418214-1143037000354251-7214384833601573012-n-min.jpg", msg: ["20/10 thật trọn vẹn nhé!", "Bạn mãi là niềm tự hào của lớp!"] },
+    { name: "Mai Đức Thuận", avatar: "https://i.ibb.co/BHx5W3Zd/t-i-xu-ng-3-min.jpg", msg: ["Chúc bạn luôn vui vẻ!", "Mỗi bước đi đều là dấu ấn của bạn!"] },
+    { name: "Huỳnh Bách Toàn", avatar: "https://i.ibb.co/b83ZsqN/To-n-min.jpg", msg: ["Chúc bạn 20/10 đầy tiếng cười!", "Bạn thật tuyệt vời!"] },
+    { name: "Võ Minh Triệu", avatar: "https://i.ibb.co/nNpm2xDc/Tri-u-min.jpg", msg: ["Bạn thật Ánh Sáng của lớp!", "Chúc bạn luôn thành công và yêu đời!"] },
+    { name: "Trịnh Gia Khả Uy", avatar: "https://i.ibb.co/fjmrG3J/uy-min.jpg", msg: ["Mãi là bông hoa đẹp nhất A6!", "Chúc bạn luôn rạng rỡ!"] },
+    { name: "Võ Châu Tuấn", avatar: "https://i.ibb.co/qFdZFWt1/V-ch-u-tu-n-min.jpg", msg: ["Chúc bạn học tốt và yêu đời!", "Bạn truyền cảm hứng cho mọi người!"] },
+    { name: "Lâm Quốc Việt", avatar: "https://i.ibb.co/tML1zFxM/Vi-t-min.jpg", msg: ["Mong bạn nhận được nhiều hoa và quà!", "Hạnh phúc và thành công bên bạn!"] },
+    { name: "Mai Sỹ Hoàng", avatar: "https://i.ibb.co/Q37pqTTk/S-Hoang-min.png", msg: ["Mãi tỏa sáng như ánh mặt trời!", "Chúc bạn luôn tự tin và vui vẻ!"] },
+    { name: "Đặng Hà Thái Hoàng", avatar: "https://i.ibb.co/RGWbL32r/th-i-ho-ng-min.jpg", msg: ["Chúc bạn xinh, học tốt, khỏe mạnh!", "Ngày đặc biệt – bạn đặc biệt!"] }
+  ];
+
+function goBack(){
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page1").style.display = "flex";
+  document.getElementById("chatBox").innerHTML = "";
+}
+
+function startBlessing(){
+  const name = document.getElementById("girlName").value.trim();
+  if(!name){ alert("Hãy nhập tên bạn nữ!"); return; }
+
+  let girl = GIRLS.find(g => name.toLowerCase() === g.name.toLowerCase());
+  if (!girl) girl = GIRLS.find(g => g.name.toLowerCase().includes(name.toLowerCase()));
+  if (!girl) { alert("Không tìm thấy tên bạn nữ này trong danh sách lớp."); return; }
+
+  document.getElementById("girlImg").src = girl.image;
+  document.getElementById("girlDisplay").textContent = girl.name;
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "flex";
+  showMessages();
+}
+
+async function showMessages(){
+  const chat = document.getElementById("chatBox");
+  chat.innerHTML = "";
+  const shuffled = [...MALES].sort(() => Math.random() - 0.5);
+
+  for(let i = 0; i < shuffled.length; i++){
+    const m = shuffled[i];
+
+    const div = document.createElement("div");
+    div.className = "msg";
+    div.style.animationDelay = `${i * 0.2}s`;
+
+    const typing = document.createElement("div");
+    typing.className = "bubble typing";
+    typing.innerHTML = `<b>${m.name}:</b> ...`;
+    div.innerHTML = `<img src="${m.avatar}" class="avatar">`;
+    div.appendChild(typing);
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    await new Promise(r => setTimeout(r, 1000));
+
+    typing.innerHTML = `<b>${m.name}:</b> ${m.msg}`;
+    typing.classList.remove("typing");
+    chat.scrollTop = chat.scrollHeight;
+    await new Promise(r => setTimeout(r, 1500));
+  }
+}
+
+// 🌸 Hiệu ứng hoa bay
+const icons = ["🌸","💖","💞","🌺","🌼","✨","🩷"];
+setInterval(()=>{
+  const el = document.createElement("div");
+  el.className = "float";
+  el.textContent = icons[Math.floor(Math.random()*icons.length)];
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = (16 + Math.random()*30) + "px";
+  el.style.animationDuration = (5 + Math.random()*5) + "s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 10000);
+}, 500);
+</script>
+</body>
+</html>
